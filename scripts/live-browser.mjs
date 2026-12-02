@@ -1,0 +1,20 @@
+// Opt-in full browser -> Next proxy -> FastAPI -> Mainnet verification. No mocks.
+import {chromium} from '../frontend/node_modules/playwright-core/index.mjs';
+import fs from 'node:fs/promises';
+const base=process.env.LIVE_BROWSER_URL||'http://127.0.0.1:3000';
+const wallet='0x343c81518fc398136db0355ad1a9c5b66512d363';
+const browser=await chromium.launch();const page=await browser.newPage({viewport:{width:1440,height:1000}});
+const errors=[];page.on('pageerror',e=>errors.push(e.message));
+await page.goto(base);await page.getByLabel('START WITH A WALLET').fill(wallet);
+let response=page.waitForResponse(r=>r.url().endsWith('/api/analyze'),{timeout:200000});await page.getByRole('button',{name:'Analyze wallet'}).click();
+const firstResponse=await response;if(!firstResponse.ok())throw new Error('Real analysis request failed');const all=await firstResponse.json();
+await page.getByRole('heading',{name:'The wallet. The whole picture.'}).waitFor();await page.locator('.chart svg').first().waitFor();
+response=page.waitForResponse(r=>r.url().endsWith('/api/analyze'),{timeout:200000});await page.getByRole('button',{name:'7D',exact:true}).click();const filtered=await (await response).json();
+if(filtered.period.start<=0||filtered.metrics.total_fills>all.metrics.total_fills)throw new Error('Range invariant failed');
+await page.getByRole('heading',{name:'The wallet. The whole picture.'}).waitFor();
+await page.getByRole('navigation').getByRole('button',{name:'Trade History',exact:true}).click();await page.getByLabel('Search trades').fill('BTC');
+await page.getByRole('navigation').getByRole('button',{name:'Compare',exact:true}).click();await page.getByLabel('Comparison wallet').fill('0x000000000000000000000000000000000000beef');
+response=page.waitForResponse(r=>r.url().endsWith('/api/analyze'),{timeout:200000});await page.getByRole('button',{name:'Compare wallets'}).click();const compare=await (await response).json();
+if(compare.period.start!==filtered.period.start||compare.period.end!==filtered.period.end)throw new Error('Comparison timestamps differ');await page.getByRole('heading',{name:'Side-by-side evidence'}).waitFor();
+await page.getByRole('navigation').getByRole('button',{name:'Reports',exact:true}).click();const download=page.waitForEvent('download');await page.getByRole('link',{name:/PDF research report/}).click();const pdf=await download;await pdf.saveAs('artifacts/docker-live-report.pdf');if((await fs.readFile('artifacts/docker-live-report.pdf')).subarray(0,4).toString()!=='%PDF')throw new Error('PDF export invalid');
+await browser.close();const result={baseURL:base,wallet,checkedAt:new Date().toISOString(),allFills:all.metrics.total_fills,sevenDayFills:filtered.metrics.total_fills,comparisonWallet:compare.wallet,checks:['Real wallet analysis','Chart render','7D backend filtering','Trade search interaction','Same-period real comparison','PDF download signature'],pageErrors:errors};await fs.writeFile('docs/live-browser-validation.json',JSON.stringify(result,null,2)+'\n');if(errors.length)throw new Error(errors.join('\n'));console.log(JSON.stringify(result));

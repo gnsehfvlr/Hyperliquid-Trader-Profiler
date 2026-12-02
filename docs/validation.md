@@ -68,3 +68,9 @@ Landing, overview and mobile screenshots were visually inspected for hierarchy, 
 The recorded heavy-wallet collections took roughly two minutes when uncached under weighted pacing; cached analyses of approximately 24,000 executions typically took under one second in the validation script on the development machine. These are observations, not load-test guarantees. Wall-clock limits and partial-data warnings remain necessary.
 
 Docker was exercised on macOS ARM64 using a dedicated Colima profile with fresh containers and a new data volume. CI additionally builds and starts on Ubuntu. GitHub CI outcome and release commit are reported through the actual workflow and release; no passed status is inferred merely because YAML exists.
+
+## Clean-checkout and real browser chain
+
+A separate clean Git clone of commit `cb77793` was built with a fresh Compose project and data volume. Both health checks passed. `scripts/live-browser.mjs` then drove the real browser → Next proxy → FastAPI → Mainnet chain (no route mocks), verified a 521-fill public-wallet response, a 7D filter yielding zero fills, trade-search interaction, a second real address with identical comparison timestamps, and a downloaded PDF signature. No page errors were recorded. See [live-browser-validation.json](live-browser-validation.json).
+
+GitHub CI for the initial implementation completed successfully across all four jobs: [run 46883804775](https://github.com/gnsehfvlr/Hyperliquid-Trader-Profiler/actions/runs/46883804775). The README was retrieved from GitHub's rendered HTML API and its real screenshot references were checked. Later documentation-only commits have their own CI runs.

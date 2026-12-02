@@ -258,6 +258,7 @@ Live tests are separate, opt-in and dependent on exchange availability:
 ```bash
 python scripts/validate_live.py
 node scripts/capture-ui.mjs  # backend + production frontend must already be running
+node scripts/live-browser.mjs  # opt-in real browser-to-Mainnet checks
 ```
 
 The live script writes snapshots to ignored local artifacts and a reproducible summary to `docs/validation-live.json`. Screenshots and real report downloads are captured without browser route mocks. The CI workflow runs backend/frontend checks, deterministic browser tests, dependency audits and Docker startup. The separate Live Mainnet Validation workflow is manually triggered.

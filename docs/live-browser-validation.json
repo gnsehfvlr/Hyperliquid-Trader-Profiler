@@ -1,0 +1,17 @@
+{
+  "baseURL": "http://127.0.0.1:3002",
+  "wallet": "0x343c81518fc398136db0355ad1a9c5b66512d363",
+  "checkedAt": "2026-12-02T12:43:42.847Z",
+  "allFills": 521,
+  "sevenDayFills": 0,
+  "comparisonWallet": "0x000000000000000000000000000000000000beef",
+  "checks": [
+    "Real wallet analysis",
+    "Chart render",
+    "7D backend filtering",
+    "Trade search interaction",
+    "Same-period real comparison",
+    "PDF download signature"
+  ],
+  "pageErrors": []
+}
