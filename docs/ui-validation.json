@@ -1,0 +1,9 @@
+{
+  "wallet": "0xf5d81a135f756ca16544e53c20fc20643ec3ad53",
+  "baseURL": "http://127.0.0.1:3000",
+  "capturedAt": "2026-12-02T12:40:29.186Z",
+  "source": "Actual Next.js + FastAPI service, cached Mainnet snapshot, no mocked routes",
+  "screenshots": 9,
+  "downloads": 4,
+  "consoleAndHttpErrors": []
+}

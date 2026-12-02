@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="420" viewBox="0 0 1400 420" role="img" aria-label="Hyperliquid Trader Profiler: Understand the trader. Beyond the trades.">
+<rect width="1400" height="420" rx="16" fill="#0b171d"/><path d="M70 112V58h20v54m18 0V40h20v90m18-18V58h20v54" fill="none" stroke="#61dfbd" stroke-width="8"/>
+<text x="203" y="77" fill="#61dfbd" font-family="Arial,sans-serif" font-size="23" font-weight="bold" letter-spacing="4">HYPERLIQUID TRADER PROFILER</text>
+<text x="203" y="112" fill="#92a7af" font-family="monospace" font-size="14" letter-spacing="3">OPEN-SOURCE TRADING INTELLIGENCE</text>
+<text x="68" y="226" fill="#e4eeed" font-family="Arial,sans-serif" font-size="55" font-weight="bold">Understand the trader.</text><text x="68" y="296" fill="#61dfbd" font-family="Arial,sans-serif" font-size="55" font-weight="bold">Beyond the trades.</text>
+<text x="70" y="365" fill="#92a7af" font-family="Arial,sans-serif" font-size="18">Real executions. Transparent calculations. Behavioral evidence.</text>
+<g transform="translate(1140 235)"><circle r="130" fill="none" stroke="#2c4947"/><circle r="95" fill="none" stroke="#345954" stroke-dasharray="5 8"/><rect x="-52" y="-52" width="104" height="104" rx="18" fill="#142c2a" stroke="#61dfbd"/><path d="M-30 25v-42h12v42m12 0v-58H6v66m12-8v-42h12v42" fill="none" stroke="#61dfbd" stroke-width="5"/></g></svg>
